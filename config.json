@@ -1,0 +1,19 @@
+{
+  "start": "2015-01-05",
+  "end": "2026-10-26",
+  "min_magnitude": 4.5,
+  "bounds": [
+    40,
+    62,
+    140,
+    175
+  ],
+  "window": 12,
+  "horizon": 4,
+  "backtest_weeks": 52,
+  "grid_step": 1.0,
+  "forecast_days": 28,
+  "validation_start": "2023-01-02",
+  "validation_end": "2024-12-30",
+  "test_end": "2025-12-29"
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><title>Проверка прогноза</title>
+<style>body{margin:4vw auto;max-width:1080px;padding:0 20px;font:18px/1.5 system-ui;color:#162f46}select,button{padding:9px;font:inherit;margin:5px 15px 5px 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ccd7e0;padding:7px}th:first-child,td:first-child{text-align:left}tr:hover{background:#edf4fb}strong{color:#006e69}p{max-width:85ch}</style>
+<h1>Проверка прогноза землетрясений</h1><a href="environment.html">Погодные факторы и сценарии</a>
+
+<label>Горизонт <select id="days"><option>28</option><option>14</option><option>7</option></select></label>
+<label>Модель <select id="model"></select></label><label>Начало <select id="date"></select></label>
+<p id="summary"></p><p id="change"></p>
+<table><thead><tr><th>Модель</th><th>MAE</th><th>Брайер</th><th>В интервале</th></tr></thead><tbody id="metrics"></tbody></table>
+<h2>Факт и прогноз по датам начала</h2>
+<table><thead><tr><th>Дата, UTC</th><th>Факт</th><th>Прогноз</th><th>Интервал</th><th>Факт минус прогноз</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+const [data,stats,eda]=DATA_HERE
+const by=id=>document.getElementById(id)
+const num=(v,n=1)=>v.toFixed(n).replace(".",",")
+const headings=stats.filter(r=>r.horizon===28)
+headings.forEach(r=>by("model").add(new Option(r.name,r.model)))
+by("model").value=2
+data.filter(r=>r.model===2&&r.horizon===28).forEach(r=>by("date").add(new Option(r.start,r.start)))
+function update(){
+ const h=Number(by("days").value)
+ const i=Number(by("model").value)
+ const selected=data.filter(x=>x.horizon===h&&x.model===i)
+ const row=selected.find(r=>r.start===by("date").value)
+ const prev=row.previous28*h/28
+ const delta=row.expected-prev
+ const flag=row.previous7>eda.upper?"За предшествующую неделю превышен порог аномалии.":"За предшествующую неделю превышения порога нет."
+ by("summary").innerHTML="Магнитуда от 4,5. За "+h+" суток модель ожидает <strong>"+num(row.expected)+"</strong> события, диапазон "+num(row.low)+"–"+num(row.high)+". Зарегистрировано "+row.observed+"."
+ by("change").textContent="К темпу предыдущих 28 суток изменение составило "+(delta>0?"+":"")+num(delta)+" события. "+flag+" Для ячеек в пределах 100 км от границ плит прогноз равен "+num(row.near_expected)+", факт "+row.near_actual+"."
+ by("metrics").innerHTML=stats.filter(r=>r.horizon===h).map(r=>"<tr><td>"+r.name+"</td><td>"+num(r.mae,2)+"</td><td>"+num(r.brier,6)+"</td><td>"+r.covered+" из 13</td></tr>").join("")
+ by("rows").innerHTML=selected.map(r=>"<tr><td>"+r.start+"</td><td>"+r.observed+"</td><td>"+num(r.expected,2)+"</td><td>"+num(r.low)+"–"+num(r.high)+"</td><td>"+num(r.residual,2)+"</td></tr>").join("")
+}
+document.addEventListener("change",update)
+update()
+</script></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Погодные факторы и землетрясения</title>
+<style>body{margin:3vw auto;max-width:1060px;padding:0 20px;font:17px/1.5 system-ui;color:#162f46}select,button,input{padding:7px;font:inherit;margin:5px 14px 5px 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #ccd7e0;padding:7px}th:first-child,td:first-child{text-align:left}tr:hover{background:#edf4fb}strong{color:#006e69}p{max-width:86ch}output{display:block;color:#07695e;font-weight:bold;margin:16px 0}label{display:inline-block}input{width:105px}h2{font-size:21px}</style>
+<h1>Погодные факторы и сейсмичность</h1>
+<p>Камчатка и Курилы. Число событий с магнитудой от 4,5 за 28 суток. Показатели погоды относятся к четырём точкам ERA5 за предшествующие 28 суток с недельным сдвигом.</p>
+<label>Дата начала <select id="date"></select></label>
+<label>Сценарий <select id="scenario"><option>Данные архива</option><option>Меньше осадков</option><option>Больше осадков</option><option>Ввод вручную</option></select></label>
+<p id="source"></p>
+<label>Осадки, мм <input id="rain" type="number" step="any"></label>
+<label>Температура, °C <input id="temp" type="number" step="any"></label>
+<output id="result"></output>
+<p id="description"></p><p id="limits"></p>
+<h2>Сравнение на исходных данных</h2>
+<table><thead><tr><th>Дата, UTC</th><th>Факт</th><th>Исходный прогноз</th><th>С календарём</th><th>С календарём и погодой</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+const [rows,bounds,params,radius]=DATA_HERE
+const by=id=>document.getElementById(id)
+const fmt=x=>(Math.abs(x)<0.005?0:x).toFixed(2).replace(".",",")
+const date=by("date"), rain=by("rain"), temp=by("temp"), scenario=by("scenario")
+rows.forEach((r,i)=>date.add(new Option(r.start,i)))
+by("rows").innerHTML=rows.map(r=>"<tr><td>"+r.start+"</td><td>"+r.actual+"</td><td>"+fmt(r.base)+"</td><td>"+fmt(r.calendar)+"</td><td>"+fmt(r.both)+"</td></tr>").join("")
+by("limits").textContent="Диапазоны при обучении. Осадки от "+fmt(bounds[0])+" до "+fmt(bounds[1])+" мм, температура от "+fmt(bounds[2])+" до "+fmt(bounds[3])+" °C. В сценариях сумма осадков меняется на одно стандартное отклонение при той же температуре. Нижняя граница осадков равна нулю. Интервал основан на ошибках проверки, его покрытие может снижаться."
+function recalc(){
+ const r=rows[date.selectedIndex]
+ const p=rain.valueAsNumber, t=temp.valueAsNumber
+ if(!Number.isFinite(p)||!Number.isFinite(t)||p<0){by("result").textContent="Введите температуру и неотрицательную сумму осадков.";return}
+ const x=[r.sin,r.cos,p,t]
+ const y=Math.max(0,r.base+params.intercept+x.reduce((s,v,i)=>s+(v-params.mean[i])/params.sd[i]*params.coefficients[i],0))
+ const warn=p<bounds[0]||p>bounds[1]||t<bounds[2]||t>bounds[3]?" Вне диапазона обучения.":""
+ by("result").textContent="Оценка "+fmt(y)+", интервал "+fmt(Math.max(0,y-radius))+"–"+fmt(y+radius)+". Изменение к архивному расчёту "+fmt(y-r.both)+"."+warn
+}
+function refresh(){
+ const r=rows[date.selectedIndex]
+ by("source").textContent="Погодные данные с "+r.weather_from+" по "+r.weather_through+". Фактически за последующие 28 суток с "+r.start+" зарегистрировано "+r.actual+" событий."
+ const idx=scenario.selectedIndex
+ if(idx!==3){rain.value=Math.max(0,r.precipitation+[0,-1,1][idx]*params.sd[2]).toFixed(3);temp.value=r.temperature.toFixed(4)}
+ by("description").textContent="Без погодных признаков при той же календарной поправке прогноз составляет "+fmt(r.calendar)+". При исходных погодных значениях оценка полной модели равна "+fmt(r.both)+"."
+ recalc()
+}
+date.onchange=()=>{scenario.selectedIndex=0;refresh()}
+scenario.onchange=refresh
+rain.oninput=temp.oninput=()=>{scenario.selectedIndex=3;recalc()}
+refresh()
+</script></html>
