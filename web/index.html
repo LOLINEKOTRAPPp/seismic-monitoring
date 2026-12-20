@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сейсмический мониторинг</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/ui.js"></script>
+</head>
+<body>
+  <main>
+    <a href="/check" target="_blank">Сравнение моделей и фактических событий</a>
+    <header class="page-header">
+      <div>
+        <h1>Сейсмический мониторинг</h1>
+        <p>Камчатка, Курильские острова и прилегающая часть Тихого океана</p>
+      </div>
+      <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noreferrer">
+        Каталог USGS ↗
+      </a>
+    </header>
+
+    <form id="request" class="filters">
+      <label>Источник каталога
+        <select id="source" disabled>
+          <option value="snapshot">Снимок каталога USGS</option>
+          <option value="extended">Дополненный снимок</option>
+          <option value="usgs">Загрузить из USGS</option>
+        </select>
+      </label>
+      <label>Начало прогноза (UTC)
+        <input type="date" id="cutoff" required disabled>
+      </label>
+      <button id="run" type="submit" disabled>Рассчитать прогноз</button>
+      <p id="status" role="status" aria-live="polite">Подготовка карты</p>
+    </form>
+
+    <section id="results" hidden>
+      <div class="metrics">
+        <div>
+          <span>Событий в каталоге</span><strong id="accepted"></strong>
+          <small id="history"></small>
+        </div>
+        <div>
+          <span>Период прогноза</span><strong id="period"></strong>
+          <small id="forecast-days"></small>
+        </div>
+        <div>
+          <span>Ожидается событий от M 4,5</span><strong id="expected"></strong>
+          <small>Во всём регионе</small>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <section class="map-panel" aria-labelledby="map-title">
+          <div class="panel-header">
+            <div>
+              <h2 id="map-title">Пространственный прогноз</h2>
+              <p>Щёлкните по ячейке, чтобы посмотреть оценку для района</p>
+            </div>
+            <label class="layer">Слой карты
+              <select id="layer">
+                <option value="p_any">Магнитуда от 4,5</option>
+                <option value="p_m5">Магнитуда от 5</option>
+                <option value="p_m6">Магнитуда от 6</option>
+                <option value="p_m7">Магнитуда от 7</option>
+                <option value="density">Историческая плотность</option>
+              </select>
+            </label>
+          </div>
+          <canvas id="map" width="792" height="426" tabindex="0"
+                  aria-label="Карта. Ячейку можно выбрать щелчком или клавишами со стрелками"></canvas>
+          <div class="legend">
+            <span id="legend-label"></span>
+            <span class="scale"><span>0</span><i></i><span id="scale-max"></span></span>
+          </div>
+        </section>
+
+        <aside class="details" aria-labelledby="cell-title">
+          <h2 id="cell-title">Выбранная ячейка</h2>
+          <p class="coords" id="coordinates"></p>
+          <dl>
+            <div><dt id="cell-label"></dt><dd id="cell-value"></dd></div>
+            <div><dt>Событий в ячейке по каталогу</dt><dd id="observed"></dd></div>
+            <div><dt>Ожидается событий от M 4,5</dt><dd id="cell-expected"></dd></div>
+            <div><dt>Диапазон максимальной магнитуды</dt><dd id="range"></dd></div>
+          </dl>
+          <p class="note">По модели максимальная магнитуда попадает в этот диапазон
+            примерно в 80% случаев, если в ячейке произойдёт хотя бы одно событие от M 4,5.</p>
+          <div class="regional">
+            <span id="region-label"></span>
+            <strong id="region-value"></strong>
+          </div>
+        </aside>
+      </div>
+      <footer>Сетка 1° × 1°. Береговая линия Natural Earth 1:110m.</footer>
+    </section>
+  </main>
+</body>
+</html>
