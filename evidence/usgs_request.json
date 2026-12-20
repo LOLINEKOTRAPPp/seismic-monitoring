@@ -1,0 +1,7 @@
+{
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-10-26&endtime=2026-11-23&minmagnitude=4.5&minlatitude=40&maxlatitude=62&minlongitude=140&maxlongitude=175&eventtype=earthquake&orderby=time-asc&limit=1000",
+  "downloaded_utc": "2026-12-10T12:03:43.301457+00:00",
+  "usgs_generated_utc": "2026-12-10T12:03:43+00:00",
+  "sha256": "131a011a6f853b11f6768faf3d3ef8a649069cdea35673fadd5bd74cf16c0368",
+  "received": 28
+}

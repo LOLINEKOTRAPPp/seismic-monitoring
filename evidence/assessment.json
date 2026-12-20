@@ -1,0 +1,472 @@
+{
+  "selected": {
+    "model": "recent",
+    "tau_days": 7,
+    "bandwidth_km": 50,
+    "weight": 0.25
+  },
+  "background": {
+    "model": "background",
+    "tau_days": 0,
+    "weight": 0,
+    "bandwidth_km": 50
+  },
+  "dynamic": {
+    "model": "recent",
+    "tau_days": 7,
+    "bandwidth_km": 50,
+    "weight": 0.25
+  },
+  "validation": [
+    {
+      "parameters": {
+        "model": "background",
+        "tau_days": 0,
+        "weight": 0,
+        "bandwidth_km": 50
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1643.454079802465,
+      "spatial_loglik_per_event": -4.782948638769859,
+      "mae_count": 5.345649763762787,
+      "brier": 0.014441912119753335,
+      "brier_m6": 0.0005971175109855673,
+      "top10_event_fraction": 0.8410138248847926
+    },
+    {
+      "parameters": {
+        "model": "background",
+        "tau_days": 0,
+        "weight": 0,
+        "bandwidth_km": 100
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1728.1877729731,
+      "spatial_loglik_per_event": -4.978187563126161,
+      "mae_count": 5.345649763762784,
+      "brier": 0.014714572347368275,
+      "brier_m6": 0.0005976342840551472,
+      "top10_event_fraction": 0.8179723502304147
+    },
+    {
+      "parameters": {
+        "model": "background",
+        "tau_days": 0,
+        "weight": 0,
+        "bandwidth_km": 200
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1898.3014424807898,
+      "spatial_loglik_per_event": -5.370154543558626,
+      "mae_count": 5.345649763762784,
+      "brier": 0.015309983564816441,
+      "brier_m6": 0.0005981675398671202,
+      "top10_event_fraction": 0.6428571428571429
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 7,
+        "bandwidth_km": 50,
+        "weight": 0.25
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1630.4903379870107,
+      "spatial_loglik_per_event": -4.761630557991698,
+      "mae_count": 3.8830483848909347,
+      "brier": 0.014242379223318842,
+      "brier_m6": 0.0005974393524568221,
+      "top10_event_fraction": 0.8410138248847926
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 7,
+        "bandwidth_km": 50,
+        "weight": 0.5
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1657.1963042181985,
+      "spatial_loglik_per_event": -4.7660821215094415,
+      "mae_count": 5.67534908398987,
+      "brier": 0.014381887915818523,
+      "brier_m6": 0.0005978651973628622,
+      "top10_event_fraction": 0.8410138248847926
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 7,
+        "bandwidth_km": 50,
+        "weight": 0.75
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1767.701653795224,
+      "spatial_loglik_per_event": -4.840164656824829,
+      "mae_count": 8.855613658504385,
+      "brier": 0.014902768214212296,
+      "brier_m6": 0.0005983950781986672,
+      "top10_event_fraction": 0.8387096774193549
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 7,
+        "bandwidth_km": 100,
+        "weight": 0.25
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1718.1178786649184,
+      "spatial_loglik_per_event": -4.9635373337472455,
+      "mae_count": 3.8830483848909343,
+      "brier": 0.014651188002163161,
+      "brier_m6": 0.0005979152748330054,
+      "top10_event_fraction": 0.8410138248847926
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 7,
+        "bandwidth_km": 100,
+        "weight": 0.5
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1741.8575455846687,
+      "spatial_loglik_per_event": -4.961154106224811,
+      "mae_count": 5.675349083989871,
+      "brier": 0.014811590805963911,
+      "brier_m6": 0.0005982523674483389,
+      "top10_event_fraction": 0.8410138248847926
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 7,
+        "bandwidth_km": 100,
+        "weight": 0.75
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1836.8980612211315,
+      "spatial_loglik_per_event": -4.999603383612634,
+      "mae_count": 8.855613658504387,
+      "brier": 0.015218817020241153,
+      "brier_m6": 0.0005986456405752394,
+      "top10_event_fraction": 0.783410138248848
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 30,
+        "bandwidth_km": 50,
+        "weight": 0.25
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1632.3345656694296,
+      "spatial_loglik_per_event": -4.768346324555332,
+      "mae_count": 4.331544235346995,
+      "brier": 0.014228763892534576,
+      "brier_m6": 0.0005973624531778049,
+      "top10_event_fraction": 0.8294930875576036
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 30,
+        "bandwidth_km": 50,
+        "weight": 0.5
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1648.2317707557938,
+      "spatial_loglik_per_event": -4.799398117483268,
+      "mae_count": 4.007052772112354,
+      "brier": 0.014265004168049293,
+      "brier_m6": 0.0005976920315529732,
+      "top10_event_fraction": 0.8202764976958525
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 30,
+        "bandwidth_km": 50,
+        "weight": 0.75
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.9014925373134328,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1708.49944593991,
+      "spatial_loglik_per_event": -4.9098626017505165,
+      "mae_count": 4.873303783113032,
+      "brier": 0.014535363059672367,
+      "brier_m6": 0.0005981058996462551,
+      "top10_event_fraction": 0.8087557603686636
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 30,
+        "bandwidth_km": 100,
+        "weight": 0.25
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1717.173618412943,
+      "spatial_loglik_per_event": -4.963828012904442,
+      "mae_count": 4.331544235346992,
+      "brier": 0.014612210895191186,
+      "brier_m6": 0.0005977949962848227,
+      "top10_event_fraction": 0.8341013824884793
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 30,
+        "bandwidth_km": 100,
+        "weight": 0.5
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1723.2847724712842,
+      "spatial_loglik_per_event": -4.972331301159514,
+      "mae_count": 4.007052772112355,
+      "brier": 0.014626648960934071,
+      "brier_m6": 0.0005979859523111604,
+      "top10_event_fraction": 0.8294930875576036
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 30,
+        "bandwidth_km": 100,
+        "weight": 0.75
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1756.673031558862,
+      "spatial_loglik_per_event": -5.020861646955476,
+      "mae_count": 4.873303783113032,
+      "brier": 0.01475872017369024,
+      "brier_m6": 0.0005982071451935346,
+      "top10_event_fraction": 0.7396313364055299
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 90,
+        "bandwidth_km": 50,
+        "weight": 0.25
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1635.2903315349279,
+      "spatial_loglik_per_event": -4.770543310465099,
+      "mae_count": 4.805471899107177,
+      "brier": 0.014272198269990504,
+      "brier_m6": 0.0005973153275089159,
+      "top10_event_fraction": 0.8341013824884793
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 90,
+        "bandwidth_km": 50,
+        "weight": 0.5
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1641.8423349468808,
+      "spatial_loglik_per_event": -4.7871355882677085,
+      "mae_count": 4.2929057994105895,
+      "brier": 0.014251844014205445,
+      "brier_m6": 0.0005975608889736319,
+      "top10_event_fraction": 0.8179723502304147
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 90,
+        "bandwidth_km": 50,
+        "weight": 0.75
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1667.7190136818836,
+      "spatial_loglik_per_event": -4.842293303912646,
+      "mae_count": 4.153666024334945,
+      "brier": 0.014368348226337065,
+      "brier_m6": 0.0005978540673434171,
+      "top10_event_fraction": 0.8110599078341014
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 90,
+        "bandwidth_km": 100,
+        "weight": 0.25
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1718.9183582434669,
+      "spatial_loglik_per_event": -4.963234616245142,
+      "mae_count": 4.805471899107175,
+      "brier": 0.014628883496698365,
+      "brier_m6": 0.0005977269654273238,
+      "top10_event_fraction": 0.8387096774193549
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 90,
+        "bandwidth_km": 100,
+        "weight": 0.5
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1717.4236555674418,
+      "spatial_loglik_per_event": -4.961286096610015,
+      "mae_count": 4.292905799410589,
+      "brier": 0.01459967567440203,
+      "brier_m6": 0.0005978339401977715,
+      "top10_event_fraction": 0.8410138248847926
+    },
+    {
+      "parameters": {
+        "model": "recent",
+        "tau_days": 90,
+        "bandwidth_km": 100,
+        "weight": 0.75
+      },
+      "windows": 26,
+      "events": 434,
+      "conditional_max_coverage": 0.8985074626865671,
+      "active_cell_windows": 335,
+      "m6_events": 12,
+      "m6_active_cells": 12,
+      "loglik": -1725.6361341144861,
+      "spatial_loglik_per_event": -4.9757428901628815,
+      "mae_count": 4.153666024334945,
+      "brier": 0.014626018113291802,
+      "brier_m6": 0.0005979552030818983,
+      "top10_event_fraction": 0.804147465437788
+    }
+  ],
+  "validation_winner": 3,
+  "test_background": {
+    "windows": 13,
+    "events": 1992,
+    "conditional_max_coverage": 0.8245614035087719,
+    "active_cell_windows": 285,
+    "m6_events": 38,
+    "m6_active_cells": 24,
+    "loglik": -8716.210646231282,
+    "spatial_loglik_per_event": -4.549912448890137,
+    "mae_count": 133.9351977980309,
+    "brier": 0.020255122231235715,
+    "brier_m6": 0.002372508909307196,
+    "top10_event_fraction": 0.8840361445783133
+  },
+  "test_dynamic": {
+    "windows": 13,
+    "events": 1992,
+    "conditional_max_coverage": 0.8350877192982457,
+    "active_cell_windows": 285,
+    "m6_events": 38,
+    "m6_active_cells": 24,
+    "loglik": -8446.397496202417,
+    "spatial_loglik_per_event": -4.397375555997638,
+    "mae_count": 128.5181604360424,
+    "brier": 0.019012224801644363,
+    "brier_m6": 0.0023631565752386167,
+    "top10_event_fraction": 0.8865461847389559
+  },
+  "information_gain_per_event": 0.1354483684883863
+}

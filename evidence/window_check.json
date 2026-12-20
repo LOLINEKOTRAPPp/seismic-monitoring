@@ -1,0 +1,65 @@
+{
+  "start_utc": "2026-10-26",
+  "end_exclusive_utc": "2026-11-23",
+  "catalog_quality": {
+    "received": 28,
+    "invalid": 0,
+    "duplicates": 0,
+    "filtered": 0,
+    "accepted": 28
+  },
+  "regional_p_m6": 0.35473677195082925,
+  "observed_max_magnitude": 5.2,
+  "observed_m6": 0,
+  "active_cells": 22,
+  "top_forecast_cell": {
+    "cell": 404,
+    "latitude": 51.5,
+    "longitude": 159.5,
+    "area_km2": 7696.867319822798,
+    "expected_count": 1.5493194003217392,
+    "p_any": 0.7876075211010842,
+    "p_m5": 0.3261534952703407,
+    "p_m6": 0.025301208873359893,
+    "p_m7": 0.0016622708028395303,
+    "max_magnitude_q10": 4.583240513156545,
+    "max_magnitude_q50": 4.913168819260652,
+    "max_magnitude_q90": 5.574524738620817,
+    "observed_count": 486,
+    "density": 631.4257214079
+  },
+  "top_forecast_cell_observed": 2,
+  "top_forecast_cell_observed_m6": 0,
+  "snapshot_quality": {
+    "received": 4976,
+    "invalid": 0,
+    "duplicates": 0,
+    "filtered": 0,
+    "accepted": 4976
+  },
+  "settings": {
+    "bounds": [
+      40,
+      62,
+      140,
+      175
+    ],
+    "grid_step": 1.0,
+    "forecast_days": 28,
+    "min_magnitude": 4.5,
+    "validation_start": "2023-01-02",
+    "validation_end": "2024-12-30",
+    "test_end": "2025-12-29"
+  },
+  "scores": {
+    "loglik": -78.00479667586539,
+    "spatial_loglik": -128.83589816862113,
+    "events": 28,
+    "predicted": 26.48603840400213,
+    "abs_count_error": 1.5139615959978698,
+    "brier": 0.02006646041826711,
+    "brier_m6": 4.351700466952591e-06,
+    "top_events": 23
+  },
+  "regional_count_error_pct": 5.407005699992392
+}

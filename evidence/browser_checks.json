@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-10T12:03:43.008Z",
+  "environment": {
+    "arch": "arm64",
+    "platform": "darwin",
+    "browser": "158.0.8127.108",
+    "snapshot": "2026-10-26"
+  },
+  "checks": {
+    "snapshot": {
+      "accepted": 4976,
+      "cells": 770
+    },
+    "layers": [
+      "p_any",
+      "p_m5",
+      "p_m6",
+      "p_m7",
+      "density"
+    ],
+    "cellNavigation": {
+      "click": "43–44° с. ш., 145–146° в. д.",
+      "arrow": "43–44° с. ш., 146–147° в. д."
+    },
+    "dateChange": {
+      "accepted": 3517,
+      "expectedText": "136,36",
+      "period": "04.08.2025 – 01.09.2025"
+    },
+    "2024-12-29": {
+      "http": 400,
+      "message": "Допустимые даты: с 30.12.2024 по сегодняшний день по UTC."
+    },
+    "2026-10-27": {
+      "http": 400,
+      "message": "Для этой даты выберите загрузку из USGS."
+    },
+    "interrupted": "Связь с приложением прервалась.",
+    "live": {
+      "accepted": 5006,
+      "cutoff": "2026-11-23",
+      "elapsedMs": 18026,
+      "http": 200
+    }
+  },
+  "timings": [
+    156,
+    154,
+    154,
+    157,
+    155,
+    152,
+    156
+  ]
+}
