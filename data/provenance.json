@@ -1,0 +1,10 @@
+{
+  "source": "USGS FDSN Event API",
+  "retrieval": {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2015-01-05&endtime=2026-10-26&minmagnitude=4.5&minlatitude=40&maxlatitude=62&minlongitude=140&maxlongitude=175&orderby=time-asc&limit=500",
+    "fetched_at": "2026-10-29T13:47:00.572929+00:00"
+  },
+  "sha256": "d6245eefd967809fc6d4c9b98cfbd896eebaae7ca2be14e34338360f1e71995a",
+  "features": 4976,
+  "page_size": 500
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.24,53.05,50.68,45.23&longitude=162.60,158.65,156.12,147.88&start_date=2015-01-05&end_date=2026-10-25&daily=precipitation_sum,temperature_2m_mean&timezone=GMT&models=era5",
+  "sha256": "f3b22d872b26ee5f19c7f2ce9cfefc227268ac92e7f88e1b98a3f870715d106f",
+  "model": "ERA5",
+  "provider": "Open-Meteo",
+  "credit": "Contains modified Copernicus Climate Change Service information, downloaded via Open-Meteo. CC BY 4.0.",
+  "retrieved": "2026-12-19"
+}
